@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Pin — tracking</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body class="map-page">
+  <div id="map" aria-label="Map showing the shared location"></div>
+
+  <header class="panel panel-top">
+    <div class="brand">
+      <span class="dot" id="statusDot"></span>
+      <h1>Live Pin</h1>
+      <span class="sub" id="labelSub"></span>
+    </div>
+    <div class="actions">
+      <a class="btn btn-sm" href="/">All links</a>
+      <button id="centerBtn" class="btn btn-sm" type="button" hidden>Recenter</button>
+      <button id="copyBtn" class="btn btn-sm" type="button">Copy link</button>
+      <button id="endBtn" class="btn btn-sm btn-danger" type="button">End</button>
+    </div>
+  </header>
+
+  <section class="panel panel-bottom">
+    <div class="status" id="status">Opening session&hellip;</div>
+
+    <div class="linkrow" id="linkRow">
+      <input id="linkInput" class="input" type="text" readonly aria-label="Shareable location link" />
+      <button id="copyBtn2" class="btn btn-sm" type="button">Copy</button>
+    </div>
+
+    <div class="grid" id="details" hidden>
+      <div class="cell">
+        <span class="label">Latitude</span>
+        <span class="value" id="lat">&mdash;</span>
+      </div>
+      <div class="cell">
+        <span class="label">Longitude</span>
+        <span class="value" id="lng">&mdash;</span>
+      </div>
+      <div class="cell">
+        <span class="label">Accuracy</span>
+        <span class="value" id="acc">&mdash;</span>
+      </div>
+      <div class="cell">
+        <span class="label">Updated</span>
+        <span class="value" id="time">&mdash;</span>
+      </div>
+      <div class="cell wide">
+        <span class="label">Approx. address</span>
+        <span class="value" id="addr">&mdash;</span>
+      </div>
+    </div>
+
+    <p class="hint" id="hint"></p>
+    <p class="attrib">Map data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors</p>
+  </section>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="/track.js"></script>
+</body>
+</html>

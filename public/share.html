@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Share your location</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body class="page">
+  <main class="card">
+    <div class="brand">
+      <span class="dot" id="statusDot"></span>
+      <h1 id="shareTitle">Location request</h1>
+    </div>
+    <p class="lead" id="shareDesc">
+      Someone wants to see your live location. Allow the browser prompt to start sharing automatically.
+    </p>
+
+    <div class="status" id="status" hidden></div>
+
+    <div class="grid cols-2" id="details" hidden>
+      <div class="cell">
+        <span class="label">Accuracy</span>
+        <span class="value" id="acc">&mdash;</span>
+      </div>
+      <div class="cell">
+        <span class="label">Updates</span>
+        <span class="value" id="updates">&mdash;</span>
+      </div>
+    </div>
+
+    <button id="shareBtn" class="btn btn-primary" type="button" hidden>Share my location</button>
+    <button id="stopBtn" class="btn btn-danger btn-block" type="button" hidden>Stop sharing</button>
+
+    <p class="hint" id="hint">Allow location access in the browser prompt. Keep this page open while sharing.</p>
+    <p class="note" id="privacy">
+      Your position is sent only to the person who created this link. The link expires after 24 hours.
+    </p>
+  </main>
+  <script src="/share.js"></script>
+</body>
+</html>

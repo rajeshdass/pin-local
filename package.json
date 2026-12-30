@@ -1,0 +1,13 @@
+{
+  "name": "live-pin",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Create a private link and watch the recipient's live location on a map.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

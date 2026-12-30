@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Pin — dashboard</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body class="dash">
+  <aside class="sidebar">
+    <header class="side-head">
+      <div class="brand">
+        <span class="dot ok"></span>
+        <h1>Live Pin</h1>
+      </div>
+      <p class="side-sub">
+        Create one link per person. The moment they open it and allow the location prompt,
+        their pin appears on the map.
+      </p>
+    </header>
+
+    <form id="createForm" class="create" novalidate>
+      <input id="label" class="input" type="text" maxlength="40" placeholder="Person's name"
+        autocomplete="off" aria-label="Person's name" />
+      <button id="createBtn" class="btn btn-primary" type="submit">New link</button>
+      <p class="hint error" id="createErr" role="alert" hidden></p>
+    </form>
+
+    <p class="side-warn" id="linkWarn" hidden></p>
+
+    <div class="list-head">
+      <span>Links</span>
+      <span id="count"></span>
+    </div>
+
+    <div id="list" class="list"></div>
+    <p class="empty" id="empty">No links yet. Enter a name above and create your first link.</p>
+
+    <p class="note">
+      Links are saved in this browser only. Each link is secret and expires 24 hours after it was created.
+    </p>
+  </aside>
+
+  <main class="map-wrap">
+    <div id="map" aria-label="Map showing all shared locations"></div>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="/dashboard.js"></script>
+</body>
+</html>
